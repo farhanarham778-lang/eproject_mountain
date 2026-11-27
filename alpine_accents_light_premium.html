@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102d32">
+  <title>Alpine Accents KW | Mountain Adventures</title>
+  <meta name="description" content="Discover breathtaking mountain destinations, trekking routes and mountaineering knowledge with Alpine Accents KW.">
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Icons + Fonts -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --pine: #315d58;
+      --pine-deep: #294c49;
+      --mint: #a9e8c8;
+      --mint-dark: #5aab85;
+      --cream: #fbfdf9;
+      --ink: #29413d;
+      --muted: #71827c;
+      --surface: #ffffff;
+      --soft: #eff7f1;
+      --line: rgba(49,93,88,.12);
+      --shadow: 0 18px 55px rgba(49,93,88,.10);
+    }
+    [data-bs-theme="dark"] {
+      --cream: #0b191c;
+      --ink: #edf5f0;
+      --muted: #a9bbb4;
+      --surface: #13272b;
+      --soft: #193237;
+      --line: rgba(220,245,232,.12);
+      --shadow: 0 18px 55px rgba(0,0,0,.28);
+    }
+    * { scroll-behavior: smooth; }
+    body {
+      font-family: "DM Sans", sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      overflow-x: hidden;
+      transition: background .35s ease, color .35s ease;
+    }
+    h1,h2,h3,h4,.brand-name { font-family: "Playfair Display", serif; }
+    .navbar {
+      background: rgba(9,30,34,.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      padding: 17px 0;
+      transition: padding .3s ease, box-shadow .3s ease;
+    }
+    .navbar.scrolled { padding: 10px 0; box-shadow: 0 8px 30px rgba(0,0,0,.18); }
+    .navbar-brand { color: #fff; font-weight: 800; letter-spacing: 1.5px; line-height: 1; }
+    .navbar-brand span { color: var(--mint); }
+    .navbar .nav-link {
+      color: rgba(255,255,255,.82);
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: 1.1px;
+      margin: 0 .45rem;
+      position: relative;
+      transition: color .25s ease;
+    }
+    .navbar .nav-link::after {
+      content: ""; position: absolute; left: .45rem; right: .45rem; bottom: 2px;
+      height: 2px; background: var(--mint); transform: scaleX(0); transform-origin: left;
+      transition: transform .25s ease;
+    }
+    .navbar .nav-link:hover, .navbar .nav-link.active { color: var(--mint); }
+    .navbar .nav-link:hover::after, .navbar .nav-link.active::after { transform: scaleX(1); }
+    .theme-toggle {
+      width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255,255,255,.25);
+      color: white; background: rgba(255,255,255,.08); transition: .25s ease;
+    }
+    .theme-toggle:hover { color: var(--pine); background: var(--mint); transform: rotate(12deg); }
+    .hero {
+      min-height: 100vh; display: flex; align-items: center; position: relative; color: white;
+      background: linear-gradient(90deg, rgba(20,48,45,.68) 0%, rgba(20,48,45,.34) 54%, rgba(20,48,45,.10) 100%),
+      url( "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=85") center/cover no-repeat;
+      isolation: isolate;
+    }
+    .hero::after {
+      content: ""; position: absolute; inset: auto 0 0; height: 170px; z-index: -1;
+      background: linear-gradient(transparent, rgba(20,48,45,.22));
+    }
+    .hero-content { max-width: 780px; padding-top: 90px; }
+    .eyebrow {
+      color: var(--mint-dark); font-size: .75rem; font-weight: 800; letter-spacing: 4px;
+      text-transform: uppercase; display: inline-flex; align-items: center; gap: 12px;
+    }
+    .hero .eyebrow { color: var(--mint); }
+    .eyebrow::before { content: ""; width: 34px; height: 2px; background: currentColor; }
+    .hero h1 {
+      font-size: clamp(3.2rem, 8vw, 6.8rem); line-height: .99; letter-spacing: -2px;
+      margin: 24px 0; text-shadow: 0 8px 35px rgba(0,0,0,.25);
+    }
+    .gradient-text {
+      background: linear-gradient(100deg, #fff 10%, #a4edc5 65%, #62c99a);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .hero p { max-width: 610px; color: rgba(255,255,255,.82); font-size: 1.05rem; line-height: 1.9; }
+    .btn-premium {
+      background: linear-gradient(135deg, #9ae9bd, #55b987); color: #09272a; border: 0;
+      border-radius: 4px; padding: 15px 27px; font-weight: 800; letter-spacing: .5px;
+      box-shadow: 0 12px 30px rgba(69,169,121,.22); transition: transform .3s, box-shadow .3s, filter .3s;
+    }
+    .btn-premium:hover { color: #09272a; transform: translateY(-4px); box-shadow: 0 17px 36px rgba(69,169,121,.35); filter: saturate(1.15); }
+    .btn-outline-light { border-radius: 4px; padding: 14px 25px; font-weight: 700; }
+    .hero-note {
+      position: absolute; right: 7%; bottom: 8%; color: rgba(255,255,255,.8);
+      font-size: .72rem; letter-spacing: 2px; writing-mode: vertical-rl;
+    }
+    .section-space { padding: 110px 0; }
+    .section-heading { max-width: 700px; margin: 0 auto 55px; text-align: center; }
+    .section-heading h2 { font-size: clamp(2.2rem, 4vw, 3.5rem); margin: 13px 0; letter-spacing: -.8px; }
+    .section-heading p { color: var(--muted); line-height: 1.8; }
+    .about-image-wrap { position: relative; padding: 0 22px 22px 0; }
+    .about-image-wrap::after {
+      content: ""; position: absolute; right: 0; bottom: 0; width: 72%; height: 72%;
+      border: 2px solid var(--mint-dark); border-radius: 8px; z-index: -1;
+    }
+    .about-image { width: 100%; height: 490px; object-fit: cover; border-radius: 8px; box-shadow: var(--shadow); }
+    .about-copy h2 { font-size: clamp(2.2rem, 4vw, 3.25rem); margin: 15px 0 20px; }
+    .about-copy p { color: var(--muted); line-height: 1.95; }
+    .mini-stat { border-left: 3px solid var(--mint-dark); padding-left: 15px; }
+    .mini-stat strong { display: block; color: var(--mint-dark); font: 700 1.65rem "Playfair Display",serif; }
+    .mini-stat span { color: var(--muted); font-size: .82rem; }
+    .destinations-section { background: var(--soft); }
+    .destination-card {
+      height: 100%; background: var(--surface); border: 1px solid var(--line); border-radius: 9px;
+      overflow: hidden; box-shadow: 0 8px 30px rgba(10,35,38,.04);
+      transition: transform .4s ease, box-shadow .4s ease, border-color .4s ease;
+    }
+    .destination-card:hover { transform: translateY(-12px); box-shadow: var(--shadow); border-color: rgba(69,169,121,.45); }
+    .image-hover { overflow: hidden; position: relative; }
+    .image-hover img { width: 100%; height: 260px; object-fit: cover; transition: transform .7s cubic-bezier(.2,.7,.2,1), filter .5s; }
+    .destination-card:hover .image-hover img, .gallery-item:hover img { transform: scale(1.09); filter: saturate(1.12); }
+    .image-hover::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(transparent,rgba(0,0,0,.32)); pointer-events: none; }
+    .card-body-custom { padding: 26px; }
+    .card-body-custom h3 { font-size: 1.45rem; }
+    .card-body-custom p { color: var(--muted); font-size: .92rem; line-height: 1.8; }
+    .text-link { color: var(--mint-dark); font-weight: 800; text-decoration: none; display: inline-flex; gap: 8px; align-items: center; }
+    .text-link i { transition: transform .25s; }
+    .text-link:hover { color: var(--ink); }
+    .text-link:hover i { transform: translateX(5px); }
+    .guides-section { background: #e8f3eb; color: var(--ink); position: relative; overflow: hidden; }
+    .guides-section::before {
+      content: "ALPINE"; position: absolute; right: -25px; bottom: -75px; font: 800 13rem "Playfair Display",serif;
+      color: rgba(49,93,88,.045); pointer-events: none;
+    }
+    .guides-section .section-heading p { color: var(--muted); }
+    .guide-card {
+      height: 100%; border: 1px solid rgba(255,255,255,.16); border-radius: 8px; padding: 34px 28px;
+      background: rgba(255,255,255,.78); border-color: rgba(49,93,88,.13); box-shadow: 0 10px 28px rgba(49,93,88,.05); transition: transform .35s, background .35s, border-color .35s;
+    }
+    .guide-card:hover { transform: translateY(-9px); background: #ffffff; border-color: var(--mint-dark); }
+    .guide-icon { width: 58px; height: 58px; display: grid; place-items: center; border-radius: 50%; background: #dff3e6; color: var(--mint-dark); font-size: 1.45rem; margin-bottom: 25px; }
+    .guide-card h3 { color: var(--mint-dark); font-size: 1.35rem; margin-bottom: 14px; }
+    .guide-card p { color: var(--muted); line-height: 1.85; font-size: .92rem; margin: 0; }
+    .gallery-item { overflow: hidden; border-radius: 8px; position: relative; box-shadow: var(--shadow); }
+    .gallery-item img { width: 100%; height: 265px; object-fit: cover; transition: transform .7s ease, filter .5s; }
+    .gallery-item.tall img { height: 545px; }
+    .gallery-caption { position: absolute; left: 20px; bottom: 17px; color: white; font-weight: 700; text-shadow: 0 2px 12px rgba(0,0,0,.7); opacity: 0; transform: translateY(10px); transition: .3s; }
+    .gallery-item:hover .gallery-caption { opacity: 1; transform: translateY(0); }
+    .contact-section { background: var(--soft); }
+    /* /* .contact-panel {
+      max-width: 900px; margin: auto; padding: 65px 35px; text-align: center; border-radius: 12px;
+      background: linear-gradient(130deg, #e4f4e9, #f6fbf5); color: var(--ink); box-shadow: var(--shadow); position: relative; overflow: hidden; border: 1px solid rgba(90,171,133,.18);
+    } */
+    .contact-panel::after { content: "✦"; position: absolute; right: 35px; top: 8px; font-size: 9rem; color: rgba(49,93,88,.06); }
+    .contact-panel p { max-width: 600px; margin: 15px auto 25px; color: var(--muted); line-height: 1.85; }
+    footer { background: var(--pine-deep); color: white; padding: 35px 0; }
+    footer p { color: #aebfba; font-size: .85rem; margin: 8px 0 0; }
+    .social-link { color: #c7d9d1; font-size: 1.15rem; margin-left: 15px; transition: color .2s, transform .2s; display: inline-block; }
+    .social-link:hover { color: var(--mint); transform: translateY(-3px); }
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .75s ease, transform .75s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .delay-1 { transition-delay: .12s; } .delay-2 { transition-delay: .24s; } .delay-3 { transition-delay: .36s; }
+    @keyframes heroRise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+    .hero-animate { animation: heroRise .9s both; }
+    .hero-animate.delay { animation-delay: .18s; }
+    @media (max-width: 991.98px) {
+      .navbar-collapse { padding-top: 15px; }
+      .navbar .nav-link { display: inline-block; margin: 5px 8px; }
+      .hero { min-height: 850px; }
+      .hero-note { display: none; }
+      .about-image { height: 400px; }
+    }
+    @media (max-width: 575.98px) {
+      .section-space { padding: 78px 0; }
+      .hero { min-height: 780px; background-position: 58% center; }
+      .hero h1 { letter-spacing: -1px; }
+      .about-image { height: 310px; }
+      .gallery-item img, .gallery-item.tall img { height: 240px; }
+      .contact-panel { padding: 48px 22px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    } */
+     {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f7f7f1;
+    color: #17231e;
+}
+
+/* NAVBAR */
+
+.nav {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 25px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+    z-index: 10;
+}
+
+.brand {
+    font-size: 20px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.nav a {
+    color: white;
+    text-decoration: none;
+}
+
+.nav-btn {
+    border: 1px solid white;
+    padding: 12px 20px;
+    border-radius: 30px;
+}
+
+/* HERO */
+
+.hero {
+    height: 700px;
+    display: flex;
+    align-items: flex-end;
+    background:
+    linear-gradient(90deg, rgba(0,0,0,.7), transparent),
+    linear-gradient(0deg, rgba(0,0,0,.5), transparent),
+    url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2200&q=85");
+
+    background-size: cover;
+    background-position: center;
+    color: white;
+}
+
+.hero-content {
+    padding: 0 9% 90px;
+}
+
+.eyebrow {
+    color: #d6b477;
+    letter-spacing: 4px;
+    font-size: 13px;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(55px, 8vw, 95px);
+    font-weight: normal;
+    margin: 20px 0;
+    line-height: 1;
+}
+
+.hero p {
+    max-width: 520px;
+    line-height: 1.8;
+    color: #eee;
+}
+
+.hero-btn {
+    display: inline-block;
+    margin-top: 25px;
+    background: #d6b477;
+    color: #10251f;
+    padding: 15px 25px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* INTRO */
+
+.intro {
+    text-align: center;
+    padding: 80px 20px 50px;
+}
+
+.intro h2 {
+    font-family: Georgia, serif;
+    font-size: 42px;
+    color: #10251f;
+    margin: 15px 0;
+}
+
+.intro p {
+    max-width: 600px;
+    margin: auto;
+    color: #718078;
+    line-height: 1.8;
+}
+
+/* CONTACT SECTION */
+
+.contact-wrap {
+    max-width: 1150px;
+    margin: auto;
+    padding: 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.panel {
+    background: white;
+    padding: 40px;
+    border: 1px solid #e6e9e2;
+    box-shadow: 0 15px 40px rgba(0,0,0,.04);
+}
+
+.panel h3 {
+    font-family: Georgia, serif;
+    font-size: 30px;
+    color: #10251f;
+    margin-bottom: 15px;
+}
+
+.muted {
+    color: #718078;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+/* FORM */
+
+.field {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    font-size: 12px;
+    font-weight: bold;
+    color: #34483e;
+    margin-bottom: 9px;
+}
+
+input,
+textarea,
+select {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #d9e0d9;
+    background: #fbfcf9;
+    font-size: 14px;
+    font-family: Arial, sans-serif;
+    outline: none;
+    border-radius: 3px;
+    transition: .3s;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: #668a73;
+    box-shadow: 0 0 0 3px rgba(102,138,115,.12);
+}
+
+textarea {
+    height: 130px;
+    resize: vertical;
+}
+
+.invalid {
+    border-color: #e53935 !important;
+}
+
+.valid {
+    border-color: #2e9d58 !important;
+}
+
+.error {
+    color: #e53935;
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+button {
+    width: 100%;
+    padding: 16px;
+    background: #10251f;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    transition: .3s;
+    border-radius: 3px;
+}
+
+button:hover {
+    background: #1d4034;
+}
+
+#status {
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.success {
+    color: #218838;
+}
+
+.fail {
+    color: #e53935;
+}
+
+/* CONTACT DETAILS */
+
+.details {
+    display: grid;
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.detail {
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+    color: #526259;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.detail b {
+    display: block;
+    color: #10251f;
+}
+
+.detail-icon {
+    width: 38px;
+    height: 38px;
+    background: #dce9df;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+/* MAP */
+
+.map-panel {
+    grid-column: 1 / -1;
+    padding: 0;
+    overflow: hidden;
+}
+
+.map-heading {
+    padding: 30px;
+}
+
+.map-heading h3 {
+    margin-bottom: 8px;
+}
+
+iframe {
+    width: 100%;
+    height: 350px;
+    border: 0;
+    display: block;
+}
+
+/* FOOTER */
+
+footer {
+    margin-top: 80px;
+    padding: 30px 15px;
+    text-align: center;
+    background: #10251f;
+    color: white;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 768px) {
+
+    .hero {
+        height: 600px;
+    }
+
+    .hero-content {
+        padding: 0 25px 70px;
+    }
+
+    .contact-wrap {
+        grid-template-columns: 1fr;
+    }
+
+    .map-panel {
+        grid-column: auto;
+    }
+
+    .panel {
+        padding: 25px;
+    }
+
+    .intro h2 {
+        font-size: 32px;
+    }
+
+    .nav {
+        padding: 20px;
+    }
+
+    .brand {
+        font-size: 15px;
+    }
+}
+  </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="mainNavbar">
+  <div class="container">
+    <a class="navbar-brand brand-name" href="#home">ALPINE <span>ACCENTS</span></a>
+    <div class="d-flex align-items-center gap-2 order-lg-3">
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle theme">
+        <i class="bi bi-moon-stars-fill" id="themeIcon"></i>
+      </button>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+    </div>
+    <div class="collapse navbar-collapse order-lg-2" id="mainNav">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link active" href="#home">HOME</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">ABOUT</a></li>
+        <li class="nav-item"><a class="nav-link" href="#destinations">DESTINATIONS</a></li>
+        <li class="nav-item"><a class="nav-link" href="#guides">GUIDES</a></li>
+        <li class="nav-item"><a class="nav-link" href="#gallery">GALLERY</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">CONTACT</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="home">
+  <div class="container">
+    <div class="hero-content">
+      <div class="eyebrow hero-animate">Explore · Climb · Discover</div>
+      <h1 class="hero-animate delay">THE MOUNTAINS<br><span class="gradient-text">ARE CALLING.</span></h1>
+      <p class="hero-animate delay">Welcome to Alpine Accents KW. Discover breathtaking mountain destinations, explore trekking routes, and learn about the world of mountaineering.</p>
+      <div class="d-flex flex-wrap gap-3 hero-animate delay">
+        <a href="#destinations" class="btn btn-premium">EXPLORE DESTINATIONS <i class="bi bi-arrow-up-right ms-2"></i></a>
+        <a href="#about" class="btn btn-outline-light">OUR STORY</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-note">KARAKORAM · HIMALAYAS · BEYOND</div>
+</header>
+
+<main>
+  <section class="section-space" id="about">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6 reveal">
+          <div class="about-image-wrap">
+            <img class="about-image" src="https://images.unsplash.com/photo-1464278533981-50106e6176b1?auto=format&fit=crop&w=1100&q=85" alt="Snow-covered mountain peaks beneath a clear sky" loading="lazy">
+          </div>
+        </div>
+        <div class="col-lg-6 about-copy reveal delay-1">
+          <span class="eyebrow">Our story</span>
+          <h2>Discover the world <span style="color:var(--mint-dark)">above.</span></h2>
+          <p>Alpine Accents KW is a mountaineering portal dedicated to mountain exploration, trekking knowledge, climbing destinations and adventure education.</p>
+          <p>Our goal is to inspire responsible exploration and help mountain enthusiasts learn about nature, preparation and outdoor safety.</p>
+          <a href="#guides" class="btn btn-premium mt-3">LEARN MORE <i class="bi bi-arrow-right ms-2"></i></a>
+          <div class="row g-3 mt-4">
+            <div class="col-6"><div class="mini-stat"><strong>3+</strong><span>Featured destinations</span></div></div>
+            <div class="col-6"><div class="mini-stat"><strong>100%</strong><span>Adventure inspiration</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-space destinations-section" id="destinations">
+    <div class="container">
+      <div class="section-heading reveal">
+        <span class="eyebrow">Explore the world</span>
+        <h2>Popular Mountain <span style="color:var(--mint-dark)">Destinations</span></h2>
+        <p>From the mighty Karakoram to the legendary Himalayas, discover landscapes that stay with you forever.</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4 reveal">
+          <article class="destination-card">
+            <div class="image-hover"><img src="https://images.unsplash.com/photo-1581791534721-e599df4417f7?auto=format&fit=crop&w=900&q=85" alt="Dramatic mountain landscape representing K2" loading="lazy"></div>
+            <div class="card-body-custom">
+              <span class="eyebrow mb-2">Karakoram · Pakistan</span>
+              <h3>K2 – Pakistan</h3>
+              <p>Explore the world's second-highest mountain in the spectacular Karakoram range.</p>
+              <a class="text-link" href="#contact">Explore more <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </article>
+        </div>
+        <div class="col-md-6 col-lg-4 reveal delay-1">
+          <article class="destination-card">
+            <div class="image-hover"><img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=85" alt="Snowy Himalayan mountain at twilight" loading="lazy"></div>
+            <div class="card-body-custom">
+              <span class="eyebrow mb-2">Himalayas · Nepal</span>
+              <h3>Mount Everest – Nepal</h3>
+              <p>Discover the world's highest mountain and its incredible Himalayan landscape.</p>
+              <a class="text-link" href="#contact">Explore more <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </article>
+        </div>
+        <div class="col-md-6 col-lg-4 reveal delay-2">
+          <article class="destination-card">
+            <div class="image-hover"><img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=85" alt="Towering snow-covered mountain range" loading="lazy"></div>
+            <div class="card-body-custom">
+              <span class="eyebrow mb-2">Western Himalayas · Pakistan</span>
+              <h3>Nanga Parbat – Pakistan</h3>
+              <p>Discover the dramatic mountain scenery of the western Himalayas.</p>
+              <a class="text-link" href="#contact">Explore more <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-space guides-section" id="guides">
+    <div class="container position-relative">
+      <div class="section-heading reveal">
+        <span class="eyebrow" style="color:var(--mint-dark)">Knowledge & preparation</span>
+        <h2>Mountaineering <span style="color:var(--mint)">Guides</span></h2>
+        <p>Build your knowledge, respect the outdoors and make informed decisions before every adventure.</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4 reveal">
+          <div class="guide-card">
+            <div class="guide-icon"><i class="bi bi-signpost-split"></i></div>
+            <h3>01. Trekking Guides</h3>
+            <p>Learn about trekking routes, planning, navigation and outdoor preparation.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4 reveal delay-1">
+          <div class="guide-card">
+            <div class="guide-icon"><i class="bi bi-mountain"></i></div>
+            <h3>02. Climbing Knowledge</h3>
+            <p>Explore mountaineering techniques, training concepts and climbing education.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4 reveal delay-2">
+          <div class="guide-card">
+            <div class="guide-icon"><i class="bi bi-shield-check"></i></div>
+            <h3>03. Mountain Safety</h3>
+            <p>Understand weather awareness, altitude risks, emergency planning and safety practices.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-space" id="gallery">
+    <div class="container">
+      <div class="section-heading reveal">
+        <span class="eyebrow">Beauty of nature</span>
+        <h2>Mountain <span style="color:var(--mint-dark)">Gallery</span></h2>
+        <p>A glimpse of the wild beauty, quiet valleys and towering peaks that make the mountains unforgettable.</p>
+      </div>
+      <div class="row g-3">
+        <div class="col-md-6 col-lg-4 reveal"><div class="gallery-item tall"><img src="https://images.unsplash.com/photo-1464278533981-50106e6176b1?auto=format&fit=crop&w=900&q=85" alt="Mountain valley" loading="lazy"><span class="gallery-caption">Mountain valleys</span></div></div>
+        <div class="col-md-6 col-lg-4 reveal delay-1"><div class="gallery-item"><img src="https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=900&q=85" alt="Wild nature landscape" loading="lazy"><span class="gallery-caption">Wild nature</span></div></div>
+        <div class="col-md-6 col-lg-4 reveal delay-2"><div class="gallery-item"><img src="https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=900&q=85" alt="Mountain landscape in warm light" loading="lazy"><span class="gallery-caption">Golden horizons</span></div></div>
+        <div class="col-md-6 col-lg-4 reveal"><div class="gallery-item"><img src="https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=900&q=85" alt="High mountain peak" loading="lazy"><span class="gallery-caption">Above the clouds</span></div></div>
+        <div class="col-md-6 col-lg-4 reveal delay-1"><div class="gallery-item"><img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=85" alt="Snow-covered mountain range" loading="lazy"><span class="gallery-caption">Alpine peaks</span></div></div>
+        <div class="col-md-6 col-lg-4 reveal delay-2"><div class="gallery-item"><img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=85" alt="Mountain under a starry sky" loading="lazy"><span class="gallery-caption">Mountain nights</span></div></div>
+      </div>
+    </div>
+  </section>
+  <main class="contact-wrap" id="contact">
+
+    <!-- CONTACT FORM -->
+
+    <section class="panel">
+
+        <h3>Send Us A Message</h3>
+
+        <p class="muted">
+            Fill in the form and tell us a little about your plans.
+        </p>
+
+        <form id="contactForm" novalidate>
+
+            <div class="field">
+
+                <label for="name">FULL NAME</label>
+
+                <input
+                    type="text"
+                    id="name"
+                    placeholder="Enter your full name"
+                    maxlength="50"
+                >
+
+                <div class="error" id="nameError"></div>
+
+            </div>
+
+            <div class="field">
+
+                <label for="email">EMAIL ADDRESS</label>
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="example@gmail.com"
+                    maxlength="100"
+                >
+
+                <div class="error" id="emailError"></div>
+
+            </div>
+
+            <div class="field">
+
+                <label for="subject">WHAT'S IT ABOUT?</label>
+
+                <select id="subject">
+
+                    <option value="">Choose a topic</option>
+
+                    <option value="Trip planning">
+                        Trip planning
+                    </option>
+
+                    <option value="Guided mountain tour">
+                        Guided mountain tour
+                    </option>
+
+                    <option value="General question">
+                        General question
+                    </option>
+
+                    <option value="Other">
+                        Other
+                    </option>
+
+                </select>
+
+                <div class="error" id="subjectError"></div>
+
+            </div>
+
+            <div class="field">
+
+                <label for="message">YOUR MESSAGE</label>
+
+                <textarea
+                    id="message"
+                    placeholder="Write your message..."
+                    maxlength="500"
+                ></textarea>
+
+                <div class="error" id="messageError"></div>
+
+            </div>
+
+            <button type="submit">
+                SEND MESSAGE ↗
+            </button>
+
+            <div id="status" role="status"></div>
+
+        </form>
+
+    </section>
+
+    <!-- CONTACT INFORMATION -->
+
+    <aside class="panel">
+
+        <h3>Reach The Trailhead.</h3>
+
+        <p class="muted">
+            We'd love to hear from you.
+            Reach out and let's make your next adventure happen.
+        </p>
+
+        <div class="details">
+
+            <div class="detail">
+
+                <span class="detail-icon">⌖</span>
+
+                <div>
+                    <b>Our Location</b>
+                    Mountain Escape Visitor Centre<br>
+                    Hunza Valley, Gilgit-Baltistan, Pakistan
+                </div>
+
+            </div>
+
+            <div class="detail">
+
+                <span class="detail-icon">✉</span>
+
+                <div>
+                    <b>Email Us</b>
+                    hello@mountainescape.example
+                </div>
+
+            </div>
+
+            <div class="detail">
+
+                <span class="detail-icon">◷</span>
+
+                <div>
+                    <b>Opening Hours</b>
+                    Monday – Saturday<br>
+                    9:00 AM – 6:00 PM
+                </div>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+    <!-- MAP -->
+
+    <section class="panel map-panel">
+
+        <div class="map-heading">
+
+            <h3>Find Us In The Mountains</h3>
+
+            <p class="muted">
+                Explore the beautiful Hunza Valley area on the map.
+            </p>
+
+        </div>
+
+        <iframe
+            title="Hunza Valley Map"
+            loading="lazy"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=74.55%2C36.25%2C74.95%2C36.45&layer=mapnik&marker=36.3167%2C74.65">
+        </iframe>
+
+    </section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+    © 2026 MOUNTAIN ESCAPE · MADE FOR THE LOVE OF THE MOUNTAINS
+</footer>
+
+<!-- JAVASCRIPT VALIDATION -->
+
+<script>
+
+const form = document.getElementById("contactForm");
+
+const nameInput = document.getElementById("name");
+const emailInput = document.getElementById("email");
+const subjectInput = document.getElementById("subject");
+const messageInput = document.getElementById("message");
+
+const status = document.getElementById("status");
+
+// SHOW ERROR
+
+function showError(input, errorId, message) {
+
+    input.classList.remove("valid");
+    input.classList.add("invalid");
+
+    document.getElementById(errorId).textContent = message;
+}
+
+// SHOW SUCCESS
+
+function showValid(input, errorId) {
+
+    input.classList.remove("invalid");
+    input.classList.add("valid");
+
+    document.getElementById(errorId).textContent = "";
+}
+
+// CLEAR FIELD
+
+function clearField(input, errorId) {
+
+    input.classList.remove("invalid", "valid");
+
+    document.getElementById(errorId).textContent = "";
+}
+
+// NAME VALIDATION
+
+function validateName() {
+
+    const name = nameInput.value.trim();
+
+    if (name === "") {
+
+        showError(
+            nameInput,
+            "nameError",
+            "Please enter your name."
+        );
+
+        return false;
+    }
+
+    if (name.length < 3) {
+
+        showError(
+            nameInput,
+            "nameError",
+            "Name must contain at least 3 characters."
+        );
+
+        return false;
+    }
+
+    if (!/^[a-zA-Z\s'-]+$/.test(name)) {
+
+        showError(
+            nameInput,
+            "nameError",
+            "Please enter a valid name using letters only."
+        );
+
+        return false;
+    }
+
+    showValid(nameInput, "nameError");
+
+    return true;
+}
+
+// EMAIL VALIDATION
+
+function validateEmail() {
+
+    const email = emailInput.value.trim();
+
+    const emailPattern =
+    /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+
+    if (email === "") {
+
+        showError(
+            emailInput,
+            "emailError",
+            "Please enter your email address."
+        );
+
+        return false;
+    }
+
+    if (!emailPattern.test(email)) {
+
+        showError(
+            emailInput,
+            "emailError",
+            "Please enter a valid email address."
+        );
+
+        return false;
+    }
+
+    showValid(emailInput, "emailError");
+
+    return true;
+}
+
+// SUBJECT VALIDATION
+
+function validateSubject() {
+
+    if (subjectInput.value === "") {
+
+        showError(
+            subjectInput,
+            "subjectError",
+            "Please select a subject."
+        );
+
+        return false;
+    }
+
+    showValid(subjectInput, "subjectError");
+
+    return true;
+}
+
+// MESSAGE VALIDATION
+
+function validateMessage() {
+
+    const message = messageInput.value.trim();
+
+    if (message === "") {
+
+        showError(
+            messageInput,
+            "messageError",
+            "Please enter your message."
+        );
+
+        return false;
+    }
+
+    if (message.length < 10) {
+
+        showError(
+            messageInput,
+            "messageError",
+            "Message must contain at least 10 characters."
+        );
+
+        return false;
+    }
+
+    if (message.length > 500) {
+
+        showError(
+            messageInput,
+            "messageError",
+            "Message cannot exceed 500 characters."
+        );
+
+        return false;
+    }
+
+    showValid(messageInput, "messageError");
+
+    return true;
+}
+
+// LIVE VALIDATION
+
+nameInput.addEventListener("input", validateName);
+emailInput.addEventListener("input", validateEmail);
+subjectInput.addEventListener("change", validateSubject);
+messageInput.addEventListener("input", validateMessage);
+
+// FORM SUBMIT
+
+form.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    status.textContent = "";
+    status.className = "";
+
+    const validName = validateName();
+    const validEmail = validateEmail();
+    const validSubject = validateSubject();
+    const validMessage = validateMessage();
+
+    if (
+        validName &&
+        validEmail &&
+        validSubject &&
+        validMessage
+    ) {
+
+        status.textContent =
+        "Thank you! All fields have been validated successfully.";
+
+        status.className = "success";
+
+        form.reset();
+
+        [nameInput, emailInput, subjectInput, messageInput]
+        .forEach(input => {
+            input.classList.remove("valid", "invalid");
+        });
+
+    } else {
+
+        status.textContent =
+        "Please correct the errors before submitting.";
+
+        status.className = "fail";
+
+    }
+
+});
+
+</script>
+
+
+  <!-- <section class="section-space contact-section" id="contact">
+    <div class="container">
+      <div class="contact-panel reveal">
+        <span class="eyebrow" style="color:var(--mint)">Get in touch</span>
+        <h2 class="display-5 mt-3">Start Your <span style="color:var(--mint)">Adventure</span></h2>
+        <p>Have questions about mountain destinations, trekking guides or mountaineering? Connect with Alpine Accents KW.</p>
+        <a href="mailto:info@alpineaccentskw.com" class="btn btn-premium">CONTACT US <i class="bi bi-send ms-2"></i></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-3 text-center text-md-start">
+    <div>
+      <a class="navbar-brand brand-name" href="#home">ALPINE <span>ACCENTS</span></a>
+      <p>Explore More. Climb Higher. Discover Nature.<br>© 2026 Alpine Accents KW. All Rights Reserved.</p>
+    </div>
+    <div>
+      <a class="social-link" href="#contact" aria-label="Email"><i class="bi bi-envelope"></i></a>
+      <a class="social-link" href="#gallery" aria-label="Gallery"><i class="bi bi-camera"></i></a>
+      <a class="social-link" href="#home" aria-label="Back to top"><i class="bi bi-arrow-up-circle"></i></a>
+    </div>
+  </div>
+</footer> -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Compact navbar after scrolling
+  const navbar = document.getElementById("mainNavbar");
+  const updateNavbar = () => navbar.classList.toggle("scrolled", window.scrollY > 35);
+  updateNavbar();
+  window.addEventListener("scroll", updateNavbar, { passive: true });
+
+  // Reveal sections as they enter the viewport
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll(".reveal").forEach(el => revealObserver.observe(el));
+
+  // Light / dark theme toggle (remembers preference in this browser)
+  const themeToggle = document.getElementById("themeToggle");
+  const themeIcon = document.getElementById("themeIcon");
+  const savedTheme = localStorage.getItem("alpine-theme");
+  if (savedTheme) document.documentElement.setAttribute("data-bs-theme", savedTheme);
+  const updateThemeIcon = () => {
+    const isDark = document.documentElement.getAttribute("data-bs-theme") === "dark";
+    themeIcon.className = isDark ? "bi bi-sun-fill" : "bi bi-moon-stars-fill";
+    themeToggle.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
+  };
+  updateThemeIcon();
+  themeToggle.addEventListener("click", () => {
+    const next = document.documentElement.getAttribute("data-bs-theme") === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-bs-theme", next);
+    localStorage.setItem("alpine-theme", next);
+    updateThemeIcon();
+  });
+
+  // Close mobile navigation after selecting a section
+  document.querySelectorAll("#mainNav .nav-link").forEach(link => {
+    link.addEventListener("click", () => {
+      const nav = document.getElementById("mainNav");
+      if (nav.classList.contains("show")) bootstrap.Collapse.getOrCreateInstance(nav).hide();
+
+    });
+  });
+</script>
+</body>
+</html>

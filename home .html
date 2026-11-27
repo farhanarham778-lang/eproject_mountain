@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+      * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background: #f5f7f6;
+    color: #172c30;
+}
+
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(10, 30, 35, 0.95);
+    z-index: 1000;
+}
+
+.logo {
+    color: white;
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: #7bc6a4;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+nav a:hover {
+    color: #7bc6a4;
+}
+.hero {
+    min-height: 100vh;
+    background:
+    linear-gradient(rgba(0,20,25,.45), rgba(0,20,25,.65)),
+    url(https://images.unsplash.com/photo-img3.PNG);
+    background-position: center;
+    background-size: cover;
+    display: flex;
+    align-items: center;
+    padding: 120px 10%;
+    color: white;
+}
+
+.hero-content {
+    max-width: 750px;
+}
+
+.hero small {
+    color: #a7e6c7;
+    letter-spacing: 4px;
+    font-weight: 700;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 7vw, 78px);
+    line-height: 1.1;
+    margin: 22px 0;
+}
+
+.hero p {
+    font-size: 16px;
+    line-height: 1.8;
+    max-width: 600px;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 30px;
+    background: #68b990;
+    color: #102b2a;
+    padding: 15px 30px;
+    text-decoration: none;
+    font-weight: 700;
+    border-radius: 4px;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: white;
+    transform: translateY(-3px);
+}
+
+section {
+    padding: 90px 8%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-heading small {
+    color: #38936b;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.section-heading h2 {
+    font-size: 35px;
+    margin-top: 12px;
+}
+
+  
+    </style>
+</head>
+<body>
+   <header>
+    <div class="logo">ALPINE <span>ACCENTS </span></div>
+
+    <nav>
+        <a href="#home">HOME</a>
+        <a href="#about">ABOUT</a>
+        <a href="#destinations">DESTINATIONS</a>
+        <a href="#guides">GUIDES</a>
+        <a href="#gallery">GALLERY</a>
+        <a href="#contact">CONTACT</a>
+    </nav>
+</header> 
+<div class="hero" id="home">
+    <div class="hero-content">
+        <small>EXPLORE • CLIMB • DISCOVER</small>
+        <h1>THE MOUNTAINS ARE CALLING.</h1>
+        <p>
+            Welcome to Alpine Accents . Discover breathtaking
+            mountain destinations, explore trekking routes,
+            and learn about the world of mountaineering.
+        </p>
+        <a href="#destinations" class="btn">EXPLORE DESTINATIONS</a>
+    </div>
+</div>
+
+</body>
+</html>
